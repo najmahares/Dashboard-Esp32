@@ -1,63 +1,304 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [online, setOnline] = useState(true);
+  const [relay1, setRelay1] = useState("OFF");
+  const [relay2, setRelay2] = useState("ON");
+
+  const toggleRelay = (num) => {
+    if (!online) return;
+    if (num === 1) setRelay1(relay1 === "ON" ? "OFF" : "ON");
+    if (num === 2) setRelay2(relay2 === "ON" ? "OFF" : "ON");
+  };
+
+  const moisture = online ? 67 : null;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#f8faf7",
+        color: "#2d3a25",
+        fontFamily: "monospace, system-ui, sans-serif",
+      }}
+    >
+      <header
+        style={{
+          background: "#ffffff",
+          borderBottom: "2px solid #e0e6dc",
+          padding: "20px 40px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <h1
+          style={{
+            fontSize: 24,
+            fontWeight: 700,
+            color: "#2e7d32",
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+          }}
+        >
+          SmartPlanter
+        </h1>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "6px 16px",
+            borderRadius: 8,
+            fontSize: 14,
+            fontWeight: 600,
+            background: online ? "#4caf50" : "#c62828",
+            color: "#ffffff",
+          }}
+        >
+          <div
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: "#ffffff",
+              animation: online ? "pulse 2s infinite" : "none",
+            }}
+          />
+          {online ? "ONLINE" : "OFFLINE"}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </header>
+
+      <main style={{ padding: "60px 40px", maxWidth: 1200, margin: "0 auto" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: 20,
+            marginBottom: 24,
+          }}
+        >
+          <div
+            style={{
+              background: "#ffffff",
+              border: `2px solid ${online ? "#d7ccc8" : "#e0e0e0"}`,
+              borderRadius: 12,
+              padding: 24,
+              opacity: online ? 1 : 0.5,
+              transition: "none",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 16,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  textTransform: "uppercase",
+                  letterSpacing: 0.5,
+                  color: "#8d6e63",
+                }}
+              >
+                Pump 1
+              </span>
+              <span style={{ fontSize: 20 }}></span>
+            </div>
+            <div
+              style={{
+                fontSize: 28,
+                fontWeight: 700,
+                marginBottom: 16,
+                color: relay1 === "ON" ? "#2e7d32" : "#8d6e63",
+              }}
+            >
+              {relay1}
+            </div>
+            <button
+              onClick={() => toggleRelay(1)}
+              disabled={!online}
+              style={{
+                width: "100%",
+                padding: 12,
+                border: "2px solid #5d4037",
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 700,
+                cursor: online ? "pointer" : "not-allowed",
+                background: online ? "#5d4037" : "#f5f5f5",
+                color: online ? "#ffffff" : "#bdbdbd",
+              }}
+            >
+              {online ? "TOGGLE" : "DISABLED"}
+            </button>
+          </div>
+
+          <div
+            style={{
+              background: "#ffffff",
+              border: `2px solid ${online ? "#d7ccc8" : "#e0e0e0"}`,
+              borderRadius: 12,
+              padding: 24,
+              opacity: online ? 1 : 0.5,
+              transition: "none",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+            }}
           >
-            Documentation
-          </a>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 16,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  textTransform: "uppercase",
+                  letterSpacing: 0.5,
+                  color: "#8d6e63",
+                }}
+              >
+                Pump 2
+              </span>
+              <span style={{ fontSize: 20 }}></span>
+            </div>
+            <div
+              style={{
+                fontSize: 28,
+                fontWeight: 700,
+                marginBottom: 16,
+                color: relay2 === "ON" ? "#2e7d32" : "#8d6e63",
+              }}
+            >
+              {relay2}
+            </div>
+            <button
+              onClick={() => toggleRelay(2)}
+              disabled={!online}
+              style={{
+                width: "100%",
+                padding: 12,
+                border: "2px solid #5d4037",
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 700,
+                cursor: online ? "pointer" : "not-allowed",
+                background: online ? "#5d4037" : "#f5f5f5",
+                color: online ? "#ffffff" : "#bdbdbd",
+              }}
+            >
+              {online ? "TOGGLE" : "DISABLED"}
+            </button>
+          </div>
+
+          <div
+            style={{
+              gridColumn: "span 2",
+              background: "#ffffff",
+              border: `2px solid ${online ? "#d7ccc8" : "#e0e0e0"}`,
+              borderRadius: 12,
+              padding: 24,
+              display: "flex",
+              alignItems: "center",
+              gap: 30,
+              opacity: online ? 1 : 0.5,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+            }}
+          >
+            <div style={{ fontSize: 48, opacity: 0.9 }}></div>
+            <div style={{ flex: 1 }}>
+              <div
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  textTransform: "uppercase",
+                  letterSpacing: 0.5,
+                  color: "#8d6e63",
+                  marginBottom: 12,
+                }}
+              >
+                DHT Sensor
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 8,
+                  marginBottom: 12,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 56,
+                    fontWeight: 800,
+                    lineHeight: 1,
+                    color: online ? "#2e7d32" : "#bdbdbd",
+                  }}
+                >
+                  {moisture !== null ? moisture : "--"}
+                </span>
+                <span
+                  style={{ fontSize: 24, fontWeight: 500, color: "#8d6e63" }}
+                >
+                  %
+                </span>
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  height: 10,
+                  background: "#efebe9",
+                  borderRadius: 5,
+                  overflow: "hidden",
+                  marginBottom: 10,
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    borderRadius: 5,
+                    width: moisture !== null ? `${moisture}%` : "0%",
+                    background: online ? "#66bb6a" : "#d7ccc8",
+                  }}
+                />
+              </div>
+              <div style={{ fontSize: 13, color: "#8d6e63" }}>
+                Last reading: {online ? "14:32:07" : "--"}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "32px 40px",
+            background: "#ffffff",
+            border: "2px solid #e0e6dc",
+            borderRadius: 12,
+            fontSize: 13,
+            color: "#8d6e63",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+          }}
+        >
+          <span>Location: Greenhouse A</span>
+          <span>
+            {online ? "Updated 3 seconds ago" : "Waiting for connection..."}
+          </span>
         </div>
       </main>
     </div>
