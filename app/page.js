@@ -13,7 +13,8 @@ export default function Home() {
     if (num === 2) setRelay2(relay2 === "ON" ? "OFF" : "ON");
   };
 
-  const moisture = online ? 67 : null;
+  const temperature = online ? 24.5 : null;
+  const humidity = online ? 67 : null;
 
   return (
     <div
@@ -109,9 +110,8 @@ export default function Home() {
                   color: "#8d6e63",
                 }}
               >
-                Pump 1
+                Relay 1
               </span>
-              <span style={{ fontSize: 20 }}></span>
             </div>
             <div
               style={{
@@ -170,9 +170,8 @@ export default function Home() {
                   color: "#8d6e63",
                 }}
               >
-                Pump 2
+                Relay 2
               </span>
-              <span style={{ fontSize: 20 }}></span>
             </div>
             <div
               style={{
@@ -210,73 +209,139 @@ export default function Home() {
               border: `2px solid ${online ? "#d7ccc8" : "#e0e0e0"}`,
               borderRadius: 12,
               padding: 24,
-              display: "flex",
-              alignItems: "center",
-              gap: 30,
               opacity: online ? 1 : 0.5,
               boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
             }}
           >
-            <div style={{ fontSize: 48, opacity: 0.9 }}></div>
-            <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  textTransform: "uppercase",
-                  letterSpacing: 0.5,
-                  color: "#8d6e63",
-                  marginBottom: 12,
-                }}
-              >
-                DHT Sensor
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: 8,
-                  marginBottom: 12,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 56,
-                    fontWeight: 800,
-                    lineHeight: 1,
-                    color: online ? "#2e7d32" : "#bdbdbd",
-                  }}
-                >
-                  {moisture !== null ? moisture : "--"}
-                </span>
-                <span
-                  style={{ fontSize: 24, fontWeight: 500, color: "#8d6e63" }}
-                >
-                  %
-                </span>
-              </div>
-              <div
-                style={{
-                  width: "100%",
-                  height: 10,
-                  background: "#efebe9",
-                  borderRadius: 5,
-                  overflow: "hidden",
-                  marginBottom: 10,
-                }}
-              >
+            <div
+              style={{
+                display: "flex",
+                gap: 30,
+              }}
+            >
+              <div style={{ flex: 1 }}>
                 <div
                   style={{
-                    height: "100%",
-                    borderRadius: 5,
-                    width: moisture !== null ? `${moisture}%` : "0%",
-                    background: online ? "#66bb6a" : "#d7ccc8",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: 0.5,
+                    color: "#8d6e63",
+                    marginBottom: 12,
                   }}
-                />
+                >
+                  Temperature
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 8,
+                    marginBottom: 12,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 56,
+                      fontWeight: 800,
+                      lineHeight: 1,
+                      color: online ? "#2e7d32" : "#bdbdbd",
+                    }}
+                  >
+                    {temperature !== null ? temperature.toFixed(1) : "--"}
+                  </span>
+                  <span
+                    style={{ fontSize: 24, fontWeight: 500, color: "#8d6e63" }}
+                  >
+                    °C
+                  </span>
+                </div>
+                <div
+                  style={{
+                    width: "100%",
+                    height: 10,
+                    background: "#efebe9",
+                    borderRadius: 5,
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      height: "100%",
+                      borderRadius: 5,
+                      width:
+                        temperature !== null
+                          ? `${Math.min((temperature / 50) * 100, 100)}%`
+                          : "0%",
+                      background: online ? "#66bb6a" : "#d7ccc8",
+                    }}
+                  />
+                </div>
               </div>
-              <div style={{ fontSize: 13, color: "#8d6e63" }}>
-                Last reading: {online ? "14:32:07" : "--"}
+
+              <div
+                style={{ width: 1, background: "#e0e6dc", margin: "0 10px" }}
+              />
+
+              <div style={{ flex: 1 }}>
+                <div
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: 0.5,
+                    color: "#8d6e63",
+                    marginBottom: 12,
+                  }}
+                >
+                  Humidity
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 8,
+                    marginBottom: 12,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 56,
+                      fontWeight: 800,
+                      lineHeight: 1,
+                      color: online ? "#2e7d32" : "#bdbdbd",
+                    }}
+                  >
+                    {humidity !== null ? humidity : "--"}
+                  </span>
+                  <span
+                    style={{ fontSize: 24, fontWeight: 500, color: "#8d6e63" }}
+                  >
+                    %
+                  </span>
+                </div>
+                <div
+                  style={{
+                    width: "100%",
+                    height: 10,
+                    background: "#efebe9",
+                    borderRadius: 5,
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      height: "100%",
+                      borderRadius: 5,
+                      width: humidity !== null ? `${humidity}%` : "0%",
+                      background: online ? "#66bb6a" : "#d7ccc8",
+                    }}
+                  />
+                </div>
               </div>
+            </div>
+            <div style={{ fontSize: 13, color: "#8d6e63", marginTop: 16 }}>
+              Last reading: {online ? "14:32:07" : "--"}
             </div>
           </div>
         </div>
